@@ -1,0 +1,159 @@
+<div class="ajustes-view">
+
+  <div class="view-header">
+    <h1 class="view-title">Ajustes</h1>
+    <p class="view-sub">Perfil de usuario, datos del invernadero y preferencias de notificaciones.</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-bar">
+    <button class="tab-btn" [class.active]="activeTab==='perfil'"        (click)="activeTab='perfil'">Perfil</button>
+    <button class="tab-btn" [class.active]="activeTab==='invernadero'"   (click)="activeTab='invernadero'">Invernadero</button>
+    <button class="tab-btn" [class.active]="activeTab==='notificaciones'" (click)="activeTab='notificaciones'">Notificaciones</button>
+  </div>
+
+  <!-- PERFIL -->
+  <div *ngIf="activeTab==='perfil'" class="tab-content">
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-avatar">{{ (user()?.displayName || 'U')[0].toUpperCase() }}</div>
+        <div>
+          <div class="profile-name">{{ user()?.displayName }}</div>
+          <div class="profile-email">{{ user()?.email }}</div>
+          <span class="profile-badge">{{ profile.rol }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="form-title">Información personal</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="field-label">Nombre completo</label>
+          <input type="text" [(ngModel)]="profile.displayName" placeholder="Tu nombre" />
+        </div>
+        <div class="form-field">
+          <label class="field-label">Correo electrónico</label>
+          <input type="email" [(ngModel)]="profile.email" placeholder="correo@ejemplo.com" />
+        </div>
+        <div class="form-field">
+          <label class="field-label">Teléfono</label>
+          <input type="tel" [(ngModel)]="profile.telefono" placeholder="+52 000 000 0000" />
+        </div>
+        <div class="form-field">
+          <label class="field-label">Rol</label>
+          <input type="text" [value]="profile.rol" disabled />
+        </div>
+      </div>
+      <div class="form-footer">
+        <div class="saved-msg" *ngIf="savedProfile">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Cambios guardados
+        </div>
+        <button class="save-btn" (click)="saveProfile()">Guardar cambios</button>
+      </div>
+    </div>
+
+    <div class="danger-card">
+      <h2 class="form-title danger-title">Sesión y cuenta</h2>
+      <div class="danger-row">
+        <div>
+          <div class="danger-label">Cerrar sesión</div>
+          <div class="danger-desc">Salir de tu cuenta en este dispositivo.</div>
+        </div>
+        <button class="logout-btn" (click)="logout()">Cerrar sesión</button>
+      </div>
+      <div class="danger-row last">
+        <div>
+          <div class="danger-label red">Eliminar cuenta</div>
+          <div class="danger-desc">Esta acción es permanente e irreversible.</div>
+        </div>
+        <button class="delete-btn">Eliminar cuenta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVERNADERO -->
+  <div *ngIf="activeTab==='invernadero'" class="tab-content">
+    <div class="form-card">
+      <h2 class="form-title">Datos del invernadero</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="field-label">Nombre</label>
+          <input type="text" [(ngModel)]="invernaderoData.nombre" />
+        </div>
+        <div class="form-field">
+          <label class="field-label">Ubicación</label>
+          <input type="text" [(ngModel)]="invernaderoData.ubicacion" />
+        </div>
+        <div class="form-field">
+          <label class="field-label">Superficie (m²)</label>
+          <input type="text" [(ngModel)]="invernaderoData.superficie" />
+        </div>
+        <div class="form-field">
+          <label class="field-label">Cultivo principal</label>
+          <input type="text" [(ngModel)]="invernaderoData.cultivo" />
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="save-btn" (click)="saveProfile()">Guardar cambios</button>
+      </div>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon blue"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="#0ea5e9" stroke-width="1.5" fill="none"/><path d="M9 6v3l2 2" stroke="#0ea5e9" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="info-val">{{ invernaderoData.nodos }}</div>
+        <div class="info-label">Nodos conectados</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon green"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C9 2 3 8 3 12a6 6 0 0012 0C15 8 9 2 9 2z" fill="#22c55e"/></svg></div>
+        <div class="info-val">{{ invernaderoData.superficie }} m²</div>
+        <div class="info-label">Superficie monitoreada</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon amber"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1L11 7H17L12 10.5L14 17L9 13L4 17L6 10.5L1 7H7L9 1Z" fill="#f59e0b"/></svg></div>
+        <div class="info-val">{{ invernaderoData.plan }}</div>
+        <div class="info-label">Plan activo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIONES -->
+  <div *ngIf="activeTab==='notificaciones'" class="tab-content">
+    <div class="form-card">
+      <h2 class="form-title">Canales de notificación</h2>
+      <div class="notif-list">
+        <div class="notif-row" *ngFor="let n of notifPrefs">
+          <div class="notif-info">
+            <div class="notif-label">{{ n.label }}</div>
+            <div class="notif-desc">{{ n.desc }}</div>
+          </div>
+          <button class="toggle-sw" [class.on]="n.active" (click)="n.active=!n.active">
+            <div class="sw-thumb"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="form-title">Preferencias de alerta</h2>
+      <div class="pref-list">
+        <div class="pref-row" *ngFor="let a of alertLevels">
+          <label class="field-label">{{ a.param }}</label>
+          <select [(ngModel)]="a.selected" class="pref-select">
+            <option *ngFor="let opt of a.options" [value]="opt">{{ opt }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-footer">
+        <div class="saved-msg" *ngIf="savedNotif">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Preferencias guardadas
+        </div>
+        <button class="save-btn" (click)="saveNotif()">Guardar preferencias</button>
+      </div>
+    </div>
+  </div>
+
+</div>

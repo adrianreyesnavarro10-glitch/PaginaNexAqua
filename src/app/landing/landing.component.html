@@ -1,0 +1,363 @@
+<div class="landing">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+          <path d="M12 0C12 0 2 10 2 17a10 10 0 0020 0C22 10 12 0 12 0z" fill="url(#lg1)"/>
+          <defs><linearGradient id="lg1" x1="12" y1="0" x2="12" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs>
+        </svg>
+        <span>NexAqu<em>A</em></span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Funciones</a>
+        <a href="#modulo">Módulo</a>
+        <a href="#aria">Aria IA</a>
+        <a href="#stats">Impacto</a>
+        <a href="#pricing">Precios</a>
+        <a href="#testimonials">Usuarios</a>
+      </div>
+      <button class="nav-cta" (click)="goToLogin()">Iniciar sesión</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">
+      <span class="hero-dot"></span>
+      Sistema activo en 12 estados de México
+    </div>
+    <h1 class="hero-title">
+      Controla cada gota<br>
+      <span class="hero-accent">con inteligencia.</span>
+    </h1>
+    <p class="hero-sub">
+      NexAquA es la plataforma de monitoreo de agua más avanzada para invernaderos y agricultura de precisión. Sensores conectados, IA integrada y control total desde tu teléfono.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" (click)="goToLogin()">
+        Comenzar ahora
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a href="#features" class="btn-ghost">Ver funciones</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hcard-header">
+          <div class="hcard-dot green"></div>
+          <span>Invernadero Sabora — en vivo</span>
+          <div class="hcard-live"><span class="live-dot"></span>Live</div>
+        </div>
+        <div class="hcard-metrics">
+          <div class="hcard-metric">
+            <div class="hm-icon blue"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1C7 1 2 6 2 9a5 5 0 0010 0C12 6 7 1 7 1z" fill="#0ea5e9"/></svg></div>
+            <div><div class="hm-val">1,200 <span>L/h</span></div><div class="hm-name">Caudal</div></div>
+            <div class="hm-badge ok">Normal</div>
+          </div>
+          <div class="hcard-metric">
+            <div class="hm-icon green"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="4" stroke="#16a34a" stroke-width="1.2" fill="none"/><text x="4" y="10" font-size="5.5" fill="#16a34a" font-weight="600">pH</text></svg></div>
+            <div><div class="hm-val">6.8 <span>pH</span></div><div class="hm-name">Acidez</div></div>
+            <div class="hm-badge ok">Normal</div>
+          </div>
+          <div class="hcard-metric">
+            <div class="hm-icon amber"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="3" y="5" width="8" height="6" rx="1.5" stroke="#ca8a04" stroke-width="1.2" fill="none"/><path d="M5 5V4a2 2 0 014 0v1" stroke="#ca8a04" stroke-width="1.2"/></svg></div>
+            <div><div class="hm-val">480 <span>ppm</span></div><div class="hm-name">TDS</div></div>
+            <div class="hm-badge warn">Revisar</div>
+          </div>
+          <div class="hcard-metric">
+            <div class="hm-icon red"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.5 8V3a1.5 1.5 0 00-3 0v5A2.5 2.5 0 107 13a2.5 2.5 0 001.5-5z" stroke="#dc2626" stroke-width="1.2" fill="none"/></svg></div>
+            <div><div class="hm-val">23.2 <span>°C</span></div><div class="hm-name">Temperatura</div></div>
+            <div class="hm-badge alert">Elevada</div>
+          </div>
+        </div>
+        <div class="hcard-footer">
+          <div class="hcard-ai">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 0.5L7.5 4.5H11.5L8.3 7L9.5 11L6 8.5L2.5 11L3.7 7L0.5 4.5H4.5L6 0.5Z" fill="#0ea5e9"/></svg>
+            IA: Calidad óptima · Sin anomalías detectadas
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTADORES -->
+  <section class="counters-section">
+    <div class="counters-grid">
+      <div class="counter-item" *ngFor="let c of counters">
+        <div class="counter-val">{{ c.current | number }}{{ c.suffix }}</div>
+        <div class="counter-label">{{ c.label }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="section-head">
+      <div class="section-tag">Funcionalidades</div>
+      <h2 class="section-title">Todo lo que necesitas para tomar el control</h2>
+      <p class="section-sub">Diseñado para productores que quieren visibilidad total sin complejidad técnica.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let f of features">
+        <div class="feature-icon" [class]="'icon-' + f.icon">
+          <svg *ngIf="f.icon==='water'" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2C11 2 3 10 3 15a8 8 0 0016 0C19 10 11 2 11 2z" fill="#0ea5e9"/></svg>
+          <svg *ngIf="f.icon==='ai'" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 1L14 8H21L15.5 12.5L17.5 20L11 15.5L4.5 20L6.5 12.5L1 8H8L11 1Z" fill="#7c3aed"/></svg>
+          <svg *ngIf="f.icon==='valve'" width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="8" width="16" height="10" rx="3" stroke="#16a34a" stroke-width="1.8" fill="none"/><path d="M8 8V6a3 3 0 016 0v2" stroke="#16a34a" stroke-width="1.8"/><circle cx="11" cy="13" r="2" fill="#16a34a"/></svg>
+          <svg *ngIf="f.icon==='scale'" width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="14" width="5" height="6" rx="1.5" fill="#0ea5e9" opacity=".4"/><rect x="8.5" y="9" width="5" height="11" rx="1.5" fill="#0ea5e9" opacity=".7"/><rect x="15" y="4" width="5" height="16" rx="1.5" fill="#0ea5e9"/></svg>
+          <svg *ngIf="f.icon==='alert'" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2a8 8 0 018 8c0 4-2 7-3 8H6c-1-1-3-4-3-8a8 8 0 018-8z" stroke="#f59e0b" stroke-width="1.8" fill="none"/><path d="M9 19a2 2 0 004 0" stroke="#f59e0b" stroke-width="1.8"/><line x1="11" y1="7" x2="11" y2="12" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg *ngIf="f.icon==='chart'" width="22" height="22" viewBox="0 0 22 22" fill="none"><polyline points="3,15 7,9 11,12 15,6 19,8" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="2" y="18" width="18" height="1.5" rx=".75" fill="#0ea5e9" opacity=".4"/></svg>
+        </div>
+        <h3 class="feature-title">{{ f.title }}</h3>
+        <p class="feature-desc">{{ f.desc }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARDWARE MODULE SECTION -->
+  <section class="module-section" id="modulo">
+    <div class="module-head">
+      <div class="section-tag">Hardware físico</div>
+      <h2 class="section-title">Elige tu módulo NexAquA</h2>
+      <p class="section-sub">Compra el hardware una sola vez. Instala en minutos, monitorea por años. Sin obras, sin técnicos especializados.</p>
+      <div class="module-pills-row">
+        <span class="mpill"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 3.5a9 9 0 0110 0" stroke="#0ea5e9" stroke-width="1.3" stroke-linecap="round"/><path d="M2.5 5.5a6 6 0 017 0" stroke="#0ea5e9" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="8" r="1.2" fill="#0ea5e9"/></svg>WiFi + LoRa</span>
+        <span class="mpill"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2" y="3" width="8" height="5" rx="1" stroke="#22c55e" stroke-width="1.2"/><rect x="3.5" y="4.5" width="3" height="2" rx=".3" fill="#22c55e"/><path d="M10 5.5h.5a.5.5 0 010 1H10" stroke="#22c55e" stroke-width="1.2"/></svg>72 h batería</span>
+        <span class="mpill"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1C6 1 2 5 2 7.5a4 4 0 008 0C10 5 6 1 6 1z" fill="#0ea5e9" opacity=".7"/></svg>IP67 — resistente al agua</span>
+        <span class="mpill"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Plug &amp; Play</span>
+      </div>
+    </div>
+
+    <div class="modules-grid">
+      <!-- Device illustration -->
+      <div class="module-device-col">
+        <div class="mini-device">
+          <div class="md-logo">
+            <svg width="28" height="34" viewBox="0 0 24 28" fill="none"><path d="M12 0C12 0 2 10 2 17a10 10 0 0020 0C22 10 12 0 12 0z" fill="url(#mdlg)"/><defs><linearGradient id="mdlg" x1="12" y1="0" x2="12" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs></svg>
+            <span>NexAqu<em>A</em></span>
+          </div>
+          <div class="md-screen">
+            <div class="md-row"><span class="md-lbl">pH</span><span class="md-v" style="color:#22c55e">6.8</span></div>
+            <div class="md-row"><span class="md-lbl">TDS</span><span class="md-v" style="color:#f59e0b">480</span></div>
+            <div class="md-row"><span class="md-lbl">°C</span><span class="md-v" style="color:#ef4444">23.2</span></div>
+          </div>
+          <div class="md-leds">
+            <div class="md-led" style="background:#ef4444"></div>
+            <div class="md-led" style="background:#22c55e;animation:pulse 1.5s infinite"></div>
+            <div class="md-led" style="background:#94a3b8"></div>
+          </div>
+          <div class="md-icons">
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 3a8.5 8.5 0 0112 0" stroke="#0ea5e9" stroke-width="1.2" stroke-linecap="round"/><path d="M3 5.5a5.5 5.5 0 018 0" stroke="#0ea5e9" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="8.5" r="1" fill="#0ea5e9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="4" width="10" height="7" rx="1.5" stroke="#94a3b8" stroke-width="1.1"/><rect x="2.5" y="5.5" width="4" height="4" rx=".5" fill="#22c55e"/><path d="M11 7h.8a.5.5 0 010 1H11" stroke="#94a3b8" stroke-width="1.1"/></svg>
+          </div>
+        </div>
+        <p class="device-caption">Módulo NexAquA Node v2</p>
+      </div>
+
+      <!-- Module cards -->
+      <div class="module-card" *ngFor="let m of modules" [class.module-card-hl]="m.highlight">
+        <div class="mc-badge" *ngIf="m.highlight">Más completo</div>
+        <h3 class="mc-name">{{ m.name }}</h3>
+        <ul class="mc-includes">
+          <li *ngFor="let item of m.includes">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {{ item }}
+          </li>
+        </ul>
+        <div class="mc-price-block">
+          <div class="mc-price">{{ m.price }} <span>{{ m.currency }}</span></div>
+          <div class="mc-price-note">pago único · envío incluido</div>
+        </div>
+        <button class="mc-cta" [class.mc-cta-hl]="m.highlight" (click)="goToLogin()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3h2l2.4 7.4a1 1 0 00.96.6h5.5a1 1 0 00.96-.73L16 6H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/><circle cx="14" cy="15" r="1.2" fill="currentColor"/></svg>
+          {{ m.cta }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARIA IA SECTION -->
+  <section class="aria-section" id="aria">
+    <div class="aria-inner">
+      <div class="aria-text">
+        <div class="section-tag light">IA integrada</div>
+        <h2 class="aria-title">Conoce a Aria,<br>tu asistente de agua inteligente</h2>
+        <p class="aria-desc">Aria analiza continuamente la calidad del agua, detecta anomalías antes de que se conviertan en pérdidas y genera recomendaciones accionables al instante.</p>
+        <ul class="aria-feats">
+          <li>
+            <div class="af-dot af-blue"></div>
+            <div>
+              <strong>Detección predictiva</strong>
+              <span>Identifica patrones anómalos antes de que fallen los sistemas.</span>
+            </div>
+          </li>
+          <li>
+            <div class="af-dot af-cyan"></div>
+            <div>
+              <strong>Recomendaciones en lenguaje claro</strong>
+              <span>Explica qué está pasando y qué hacer, sin tecnicismos.</span>
+            </div>
+          </li>
+          <li>
+            <div class="af-dot af-purple"></div>
+            <div>
+              <strong>Acciones automáticas</strong>
+              <span>Ajusta válvulas y dosificadores según las condiciones en tiempo real.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="aria-visual">
+        <div class="aria-chat-card">
+          <div class="acc-header">
+            <div class="acc-avatar">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 0.5L8.8 5H13.5L9.8 7.5L11.2 12L7 9.5L2.8 12L4.2 7.5L0.5 5H5.2L7 0.5Z" fill="white"/></svg>
+            </div>
+            <div class="acc-title-wrap">
+              <span class="acc-name">Aria IA</span>
+              <span class="acc-sub">NexAquA Intelligence</span>
+            </div>
+            <div class="acc-live-wrap"><span class="acc-live-dot"></span>En vivo</div>
+          </div>
+          <div class="acc-body">
+            <div class="acc-msg acc-system">
+              <span class="acc-tag">Sistema</span>
+              Analizando parámetros del Invernadero Sabora...
+            </div>
+            <div class="acc-msg acc-alert">
+              <span class="acc-tag">Alerta detectada</span>
+              Temperatura en Nodo 2 elevada: 23.2°C · umbral configurado: 22°C
+            </div>
+            <div class="acc-msg acc-recommend">
+              <span class="acc-tag">Recomendación Aria</span>
+              Aumentar flujo en Válvula B un 15% para compensar el calor.
+            </div>
+            <div class="acc-msg acc-predict">
+              <span class="acc-tag">Predicción</span>
+              El TDS se normalizará en ~4 horas con el ajuste actual.
+            </div>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-typing"><span></span><span></span><span></span></div>
+            <span class="acc-footer-text">Aria está procesando datos...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <section class="stats-band" id="stats">
+    <div class="stats-band-inner">
+      <div class="stats-band-text">
+        <div class="section-tag light">Impacto real</div>
+        <h2 class="stats-band-title">Productores que usan NexAquA reportan resultados desde el primer mes.</h2>
+        <ul class="stats-list">
+          <li><span class="stats-check">✓</span> Reducción promedio del 31% en consumo de agua</li>
+          <li><span class="stats-check">✓</span> Ahorro estimado de $18,000 MXN anuales por unidad</li>
+          <li><span class="stats-check">✓</span> Tiempo de respuesta ante alertas: de 4.8 h a 22 min</li>
+          <li><span class="stats-check">✓</span> 73% evitó una pérdida grave en sus primeros 90 días</li>
+        </ul>
+        <button class="btn-primary" (click)="goToLogin()">Empezar gratis</button>
+      </div>
+      <div class="stats-band-visual">
+        <div class="roi-card">
+          <div class="roi-label">ROI promedio al año 1</div>
+          <div class="roi-number">4.2x</div>
+          <div class="roi-sub">vs inversión en hardware</div>
+          <div class="roi-bar-wrap">
+            <div class="roi-bar-label">Inversión</div>
+            <div class="roi-track"><div class="roi-fill" style="width:24%; background:#cbd5e1;"></div></div>
+          </div>
+          <div class="roi-bar-wrap">
+            <div class="roi-bar-label">Retorno</div>
+            <div class="roi-track"><div class="roi-fill" style="width:100%; background:#0ea5e9;"></div></div>
+          </div>
+          <div class="roi-badge">Mercado potencial México: $4.1B</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-head">
+      <div class="section-tag">Planes SaaS</div>
+      <h2 class="section-title">El plan perfecto para tu operación</h2>
+      <p class="section-sub">Sin contratos anuales. Sin instalaciones complejas. Activa tu red hoy.</p>
+    </div>
+    <div class="pricing-tagline">
+      <div class="pt-bar"></div>
+      <div>
+        <div class="pt-title">Hardware de entrada accesible para clientes de por vida</div>
+        <div class="pt-sub">Barrera de entrada baja con <strong>ingresos recurrentes</strong> a largo plazo.</div>
+      </div>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card" *ngFor="let plan of pricingPlans" [class.plan-highlight]="plan.highlight">
+        <div class="plan-badge" *ngIf="plan.highlight">Recomendado</div>
+        <div class="plan-name">{{ plan.name }}</div>
+        <div class="plan-price-row">
+          <span class="plan-price">{{ plan.price }}</span>
+          <span class="plan-period">{{ plan.period }}</span>
+        </div>
+        <p class="plan-desc">{{ plan.desc }}</p>
+        <ul class="plan-features">
+          <li *ngFor="let f of plan.features">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {{ f }}
+          </li>
+        </ul>
+        <button class="plan-cta" [class.plan-cta-hl]="plan.highlight" (click)="goToLogin()">{{ plan.cta }}</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-head">
+      <div class="section-tag">Usuarios reales</div>
+      <h2 class="section-title">Lo que dicen los productores</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card" *ngFor="let t of testimonials">
+        <div class="t-stars">
+          <svg *ngFor="let s of [1,2,3,4,5]" width="14" height="14" viewBox="0 0 14 14"><path d="M7 1L8.8 5.4H13.5L9.8 8.1L11.2 12.5L7 9.8L2.8 12.5L4.2 8.1L0.5 5.4H5.2L7 1Z" fill="#f59e0b"/></svg>
+        </div>
+        <p class="t-text">"{{ t.text }}"</p>
+        <div class="t-author">
+          <div class="t-avatar" [style.background]="t.bg" [style.color]="t.color">{{ t.initials }}</div>
+          <div>
+            <div class="t-name">{{ t.name }}</div>
+            <div class="t-role">{{ t.role }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <svg width="40" height="48" viewBox="0 0 40 48" fill="none"><path d="M20 0C20 0 2 18 2 30a18 18 0 0036 0C38 18 20 0 20 0z" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="20" y1="0" x2="20" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs></svg>
+      <h2 class="cta-title">¿Listo para tomar el control de tu agua?</h2>
+      <p class="cta-sub">Únete a los 148 productores que ya monitorean en tiempo real con NexAquA.</p>
+      <button class="btn-primary btn-large" (click)="goToLogin()">
+        Crear cuenta gratis
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M9 0C9 0 1 8 1 13a8 8 0 0016 0C17 8 9 0 9 0z" fill="#0ea5e9" opacity=".8"/></svg>
+        <span>NexAqu<em>A</em></span>
+      </div>
+      <div class="footer-copy">© 2025 NexAquA. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+</div>

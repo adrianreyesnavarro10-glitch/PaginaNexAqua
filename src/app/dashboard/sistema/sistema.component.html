@@ -1,0 +1,109 @@
+<div class="sistema-view">
+
+  <div class="view-header">
+    <div class="view-header-top">
+      <div>
+        <h1 class="view-title">Sistema</h1>
+        <p class="view-sub">Estado de nodos, sensores conectados y configuración de umbrales.</p>
+      </div>
+      <div class="system-summary">
+        <div class="summary-chip online-chip">
+          <div class="summary-dot online-dot"></div>
+          <span class="summary-count">{{ nodes.length - 1 }}</span>
+          <span class="summary-label">En línea</span>
+        </div>
+        <div class="summary-chip offline-chip">
+          <div class="summary-dot offline-dot"></div>
+          <span class="summary-count">1</span>
+          <span class="summary-label">Sin señal</span>
+        </div>
+        <div class="summary-chip sensor-chip">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="#0ea5e9" stroke-width="1.2"/><path d="M4 6.5l2 2 3-3" stroke="#0ea5e9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="summary-count">14</span>
+          <span class="summary-label">Sensores activos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NODOS -->
+  <h2 class="section-title">Nodos y sensores</h2>
+  <div class="nodes-grid">
+    <div class="node-card" *ngFor="let node of nodes" [class.offline]="node.status==='offline'">
+      <div class="node-header">
+        <div class="node-id-wrap">
+          <div class="node-status-dot" [class.online]="node.status==='online'" [class.offline]="node.status==='offline'"></div>
+          <span class="node-id">{{ node.id }}</span>
+        </div>
+        <span class="node-badge" [class.badge-online]="node.status==='online'" [class.badge-offline]="node.status==='offline'">
+          {{ node.status === 'online' ? 'En línea' : 'Sin señal' }}
+        </span>
+      </div>
+
+      <div class="node-name">{{ node.name }}</div>
+      <div class="node-meta">
+        <div class="meta-item">
+          <div class="signal-bars">
+            <div class="bar" *ngFor="let b of signalBars(4); let i=index" [class.active]="i < node.signal" [style.height]="(i+1)*4 + 4 + 'px'"></div>
+          </div>
+          <span>Señal</span>
+        </div>
+        <div class="meta-item">
+          <div class="battery-icon">
+            <div class="battery-fill" [style.width.%]="node.battery" [style.background]="batteryColor(node.battery)"></div>
+          </div>
+          <span>{{ node.battery }}%</span>
+        </div>
+        <div class="meta-item last-seen">{{ node.lastSeen }}</div>
+      </div>
+
+      <div class="sensor-list">
+        <div class="sensor-row" *ngFor="let s of node.sensors">
+          <div class="sensor-dot" [class.ok]="s.ok" [class.fail]="!s.ok"></div>
+          <span class="sensor-name">{{ s.name }}</span>
+          <span class="sensor-val">{{ s.value }} <span class="sensor-unit">{{ s.unit }}</span></span>
+          <span class="sensor-status ok-text" *ngIf="s.ok">Normal</span>
+          <span class="sensor-status fail-text" *ngIf="!s.ok">Revisar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UMBRALES -->
+  <div class="thresholds-section">
+    <div class="threshold-header">
+      <div>
+        <h2 class="section-title">Configuración de umbrales</h2>
+        <p class="view-sub" style="margin-top:2px;">Ajusta los valores que disparan alertas automáticas.</p>
+      </div>
+      <div class="save-wrap">
+        <div class="saved-msg" *ngIf="saved">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Guardado correctamente
+        </div>
+        <button class="save-btn" (click)="saveThresholds()">Guardar cambios</button>
+      </div>
+    </div>
+
+    <div class="thresholds-grid">
+      <div class="threshold-card" *ngFor="let t of thresholds">
+        <div class="th-top">
+          <span class="th-name">{{ t.param }}</span>
+          <span class="th-val">{{ t.value }} <span class="th-unit">{{ t.unit }}</span></span>
+        </div>
+        <input type="range"
+          [(ngModel)]="t.value"
+          [min]="t.min"
+          [max]="t.max"
+          [step]="t.step"
+          class="th-slider"
+        />
+        <div class="th-range">
+          <span>{{ t.min }} {{ t.unit }}</span>
+          <span>{{ t.max }} {{ t.unit }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

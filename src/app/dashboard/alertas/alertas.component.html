@@ -1,0 +1,74 @@
+<div class="alertas-view">
+
+  <div class="view-header">
+    <div>
+      <h1 class="view-title">Alertas del sistema</h1>
+      <p class="view-sub">Generadas por IA · Monitoreo continuo 24/7</p>
+    </div>
+    <div class="header-stats">
+      <div class="hstat critical"><div class="hstat-val">{{ criticalCount }}</div><div class="hstat-label">Críticas</div></div>
+      <div class="hstat warn"><div class="hstat-val">{{ activeCount - criticalCount }}</div><div class="hstat-label">Advertencias</div></div>
+      <div class="hstat total"><div class="hstat-val">{{ activeCount }}</div><div class="hstat-label">Activas</div></div>
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filters-bar">
+    <div class="filter-group">
+      <button class="filter-btn" [class.active]="filterLevel==='all'"      (click)="filterLevel='all'">Todas</button>
+      <button class="filter-btn critical-btn" [class.active]="filterLevel==='critical'" (click)="filterLevel='critical'">Críticas</button>
+      <button class="filter-btn warn-btn"     [class.active]="filterLevel==='warn'"     (click)="filterLevel='warn'">Advertencias</button>
+      <button class="filter-btn ok-btn"       [class.active]="filterLevel==='ok'"       (click)="filterLevel='ok'">Resueltas</button>
+    </div>
+    <label class="toggle-label">
+      <input type="checkbox" [(ngModel)]="filterResolved" />
+      <span class="toggle-text">Mostrar resueltas</span>
+    </label>
+  </div>
+
+  <!-- LISTA -->
+  <div class="alerts-list" *ngIf="filtered.length > 0; else empty">
+    <div class="alert-card" *ngFor="let a of filtered"
+      [class.critical]="a.level==='critical'"
+      [class.warn]="a.level==='warn'"
+      [class.ok]="a.level==='ok' || a.resolved">
+
+      <div class="alert-accent"></div>
+      <div class="alert-body">
+        <div class="alert-top">
+          <div class="alert-left">
+            <span class="alert-level-badge" [class.badge-critical]="a.level==='critical'" [class.badge-warn]="a.level==='warn'" [class.badge-ok]="a.level==='ok'">
+              {{ levelLabel(a.level) }}
+            </span>
+            <span class="alert-category">{{ a.category }}</span>
+          </div>
+          <div class="alert-right">
+            <span class="alert-time">{{ a.time }}</span>
+            <button class="resolve-btn" *ngIf="!a.resolved" (click)="resolve(a)">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Marcar resuelta
+            </button>
+            <span class="resolved-badge" *ngIf="a.resolved">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#15803d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Resuelta
+            </span>
+          </div>
+        </div>
+        <h3 class="alert-name">{{ a.name }}</h3>
+        <p class="alert-node">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/></svg>
+          {{ a.node }}
+        </p>
+        <p class="alert-desc">{{ a.desc }}</p>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty-state">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#e2e8f0" stroke-width="2"/><path d="M14 20l4 4 8-8" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>No hay alertas con los filtros seleccionados.</p>
+    </div>
+  </ng-template>
+
+</div>

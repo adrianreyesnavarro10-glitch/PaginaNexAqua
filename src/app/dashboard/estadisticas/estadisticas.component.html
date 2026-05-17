@@ -1,0 +1,101 @@
+<div class="stats-view">
+
+  <div class="view-header">
+    <div class="section-tag">Para inversionistas</div>
+    <h1 class="view-title">Impacto real, tracción comprobada</h1>
+    <p class="view-sub">Datos de uso real de productores activos en la plataforma.</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card" *ngFor="let k of kpis">
+      <div class="kpi-value">{{ k.value }}</div>
+      <div class="kpi-label">{{ k.label }}</div>
+      <div class="kpi-delta" [class.positive]="k.positive">{{ k.delta }}</div>
+    </div>
+  </div>
+
+  <div class="market-band">
+    <div class="mb-number">2.3M</div>
+    <div>
+      <div class="mb-title">hectáreas de riego tecnificado en México sin solución de monitoreo inteligente</div>
+      <div class="mb-sub">El mercado potencial existe hoy. NexAquA entra con ventaja de producto terminado y usuarios validados.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2 class="card-title">Crecimiento de usuarios activos</h2>
+      <p class="card-sub">Mes a mes — últimos 8 meses</p>
+      <div class="chart-wrap"><canvas id="growthChart" role="img" aria-label="Crecimiento de usuarios de 12 a 148"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">
+        <div><h2 class="card-title">Retención mensual</h2><p class="card-sub">% de usuarios activos</p></div>
+        <span class="ret-badge">85% — M6</span>
+      </div>
+      <div class="ret-list">
+        <div class="ret-row" *ngFor="let r of retention">
+          <span class="ret-month">{{ r.month }}</span>
+          <div class="ret-track"><div class="ret-fill" [style.width.%]="r.pct" [style.background]="retentionColor(r.pct)"></div></div>
+          <span class="ret-val">{{ r.pct }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="card">
+      <h2 class="card-title">Segmento de clientes</h2>
+      <p class="card-sub">Por tipo de productor</p>
+      <div class="seg-list">
+        <div class="seg-row" *ngFor="let s of segments">
+          <div class="seg-dot" [style.background]="s.color"></div>
+          <span class="seg-name">{{ s.name }}</span>
+          <div class="seg-track"><div class="seg-fill" [style.width.%]="s.pct" [style.background]="s.color"></div></div>
+          <span class="seg-pct">{{ s.pct }}%</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Oportunidad de mercado</h2>
+      <p class="card-sub">México — agroindustria tecnificada</p>
+      <div class="mkt-list">
+        <div class="mkt-row" *ngFor="let m of market; let last=last" [class.last]="last">
+          <span class="mkt-name">{{ m.name }}</span>
+          <div class="mkt-right"><div class="mkt-val">{{ m.value }}</div><div class="mkt-note">{{ m.note }}</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Hitos alcanzados</h2>
+      <p class="card-sub">Línea de tiempo de tracción</p>
+      <div class="tl">
+        <div class="tl-item" *ngFor="let t of timeline">
+          <div class="tl-left"><div class="tl-dot" [style.background]="t.color"></div><div class="tl-line" *ngIf="!t.last"></div></div>
+          <div class="tl-body"><div class="tl-date">{{ t.date }}</div><div class="tl-title">{{ t.title }}</div><div class="tl-desc">{{ t.desc }}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2 class="card-title">Recomendaciones IA aceptadas</h2>
+      <p class="card-sub">Acciones tomadas a partir de alertas inteligentes</p>
+      <div class="chart-wrap chart-tall"><canvas id="aiChart" role="img" aria-label="Tipos de recomendaciones IA aceptadas"></canvas></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Por qué los usuarios se quedan</h2>
+      <p class="card-sub">Razones clave de retención</p>
+      <div class="insight-list">
+        <div class="insight-item" *ngFor="let ins of insights">
+          <div class="ins-icon" [style.background]="ins.bg">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 0.5L8.8 5H13.5L9.8 7.5L11.2 12L7 9.5L2.8 12L4.2 7.5L0.5 5H5.2L7 0.5Z" [attr.fill]="ins.ic"/></svg>
+          </div>
+          <div><div class="ins-title">{{ ins.title }}</div><div class="ins-desc">{{ ins.desc }}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

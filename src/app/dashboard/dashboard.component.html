@@ -1,0 +1,98 @@
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+          <path d="M10 0C10 0 1 9 1 15a9 9 0 0018 0C19 9 10 0 10 0z" fill="url(#sg)"/>
+          <defs><linearGradient id="sg" x1="10" y1="0" x2="10" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs>
+        </svg>
+      </div>
+      <span class="logo-text">NexAqu<em>A</em></span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">Principal</div>
+
+      <a class="nav-link" routerLink="home" routerLinkActive="active">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 8L9 2l7 6v8a1 1 0 01-1 1H5a1 1 0 01-1-1V8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>Inicio</span>
+      </a>
+
+      <a class="nav-link" routerLink="sistema" routerLinkActive="active">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M9 6v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Sistema</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:8px">Análisis</div>
+
+      <a class="nav-link" routerLink="estadisticas" routerLinkActive="active">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="11" width="4" height="5" rx="1" fill="currentColor" opacity="0.4"/><rect x="7" y="7" width="4" height="9" rx="1" fill="currentColor" opacity="0.7"/><rect x="12" y="3" width="4" height="13" rx="1" fill="currentColor"/></svg>
+        <span>Estadísticas</span>
+      </a>
+
+      <a class="nav-link" routerLink="alertas" routerLinkActive="active">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2a6 6 0 016 6c0 3-1 5-2 6H5c-1-1-2-3-2-6a6 6 0 016-6z" stroke="currentColor" stroke-width="1.5"/><path d="M7 14a2 2 0 004 0" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Alertas</span>
+        <span class="nav-badge">2</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:8px">Cuenta</div>
+
+      <a class="nav-link" routerLink="ajustes" routerLinkActive="active">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.2 3.2l1.4 1.4M13.4 13.4l1.4 1.4M3.2 14.8l1.4-1.4M13.4 4.6l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Ajustes</span>
+      </a>
+
+    </nav>
+
+    <!-- ARIA STATUS CARD -->
+    <div class="aria-status-card">
+      <div class="aria-status-icon">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 0.5L7.5 4.5H11.5L8.3 7L9.5 11L6 8.5L2.5 11L3.7 7L0.5 4.5H4.5L6 0.5Z" fill="white"/></svg>
+      </div>
+      <div class="aria-status-text">
+        <div class="aria-status-name">Aria IA</div>
+        <div class="aria-status-sub">Activa · 4 nodos analizados</div>
+      </div>
+      <div class="aria-status-dot"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">{{ (user()?.displayName || 'U')[0].toUpperCase() }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ user()?.displayName || 'Usuario' }}</div>
+          <div class="user-role">{{ user()?.invernadero || '' }}</div>
+        </div>
+        <button class="logout-btn" (click)="logout()" title="Cerrar sesión">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 14H3a1 1 0 01-1-1V3a1 1 0 011-1h3M10 11l4-4-4-4M14 8H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <p class="page-date">{{ today }}</p>
+      </div>
+      <div class="topbar-right">
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          En vivo
+        </div>
+        <div class="notif-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2a6 6 0 016 6c0 3-1 5-2 6H5c-1-1-2-3-2-6a6 6 0 016-6z" stroke="currentColor" stroke-width="1.5"/><path d="M7 14a2 2 0 004 0" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="notif-badge">2</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+</div>

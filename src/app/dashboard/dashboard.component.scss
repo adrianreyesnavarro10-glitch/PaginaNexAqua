@@ -1,0 +1,133 @@
+.app-shell { display: flex; min-height: 100vh; }
+
+// ── Sidebar ──────────────────────────────────────────────────────────────────
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar-logo { display: flex; align-items: center; gap: 10px; padding: 0 8px; margin-bottom: 32px; }
+.logo-icon { width: 34px; height: 34px; background: rgba(14,165,233,.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: #f1f5f9; em { color: #0ea5e9; font-style: normal; } }
+
+.sidebar-nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  color: #64748b; cursor: pointer;
+  transition: all .2s; font-size: 13.5px;
+  text-decoration: none; position: relative;
+  &:hover { background: rgba(255,255,255,.05); color: #cbd5e1; }
+  &.active { background: rgba(14,165,233,.15); color: #0ea5e9; font-weight: 500; }
+}
+.nav-badge {
+  margin-left: auto;
+  background: #ef4444; color: white;
+  font-size: 10px; font-weight: 700;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.nav-section-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #334155;
+  padding: 0 12px;
+  margin-bottom: 4px;
+}
+
+// Aria status card in sidebar
+.aria-status-card {
+  display: flex; align-items: center; gap: 9px;
+  background: rgba(14,165,233,.08);
+  border: 1px solid rgba(14,165,233,.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.aria-status-icon {
+  width: 26px; height: 26px;
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(14,165,233,.35);
+}
+.aria-status-text { flex: 1; min-width: 0; }
+.aria-status-name { font-size: 11.5px; font-weight: 600; color: #7dd3fc; }
+.aria-status-sub { font-size: 10px; color: #334155; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aria-status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+.sidebar-footer { padding-top: 16px; border-top: 1px solid rgba(255,255,255,.06); }
+.user-card { display: flex; align-items: center; gap: 8px; padding: 8px; }
+.user-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.user-name { font-size: 12.5px; font-weight: 500; color: #f1f5f9; text-transform: capitalize; }
+.user-role { font-size: 10.5px; color: #475569; }
+.logout-btn {
+  margin-left: auto; background: none; border: none;
+  color: #475569; padding: 4px; border-radius: 6px;
+  transition: color .2s, background .2s;
+  &:hover { color: #ef4444; background: rgba(239,68,68,.1); }
+}
+
+// ── Main ─────────────────────────────────────────────────────────────────────
+.main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.page-date { font-size: 12px; color: var(--text-tertiary); text-transform: capitalize; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+
+.live-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: #dcfce7; color: #15803d;
+  font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 20px;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #16a34a;
+  animation: pulse 1.5s infinite;
+}
+.notif-wrap {
+  width: 36px; height: 36px;
+  background: var(--surface-2); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; color: var(--text-secondary);
+  box-shadow: var(--shadow-card);
+}
+.notif-badge {
+  position: absolute; top: 5px; right: 5px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: #ef4444; color: white;
+  font-size: 9px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--surface);
+}
+
+.content-area { padding: 24px 28px; flex: 1; }
+
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.85)} }
